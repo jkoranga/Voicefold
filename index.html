@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5f1">
+<title>Voicefold — Voiceover Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<script src="clones.js" defer></script>
+</head>
+<body>
+<aside class="sidebar" aria-label="Workspace"><div class="sidebar-inner">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Voicefold</a>
+  <nav class="nav" aria-label="Dashboard">
+    <a href="#heading" aria-current="location"><span aria-hidden="true">◈</span> Studio</a>
+    <a href="#clone-heading"><span aria-hidden="true">◉</span> Voice cloning</a>
+    <a href="#history-heading"><span aria-hidden="true">◷</span> Playback history</a>
+  </nav>
+  <p class="sidebar-note">Browser text to speech</p>
+</div></aside>
+<main class="shell">
+  <header class="workspace-header"><span>Workspace <span aria-hidden="true">/</span> <strong>Studio</strong></span><button class="text-button" id="export" type="button" disabled>Download script</button></header>
+  <section class="hero" aria-labelledby="heading">
+    <div class="hero-copy"><h1 id="heading" tabindex="-1">Voiceover <em>studio.</em></h1>
+    <p>Turn a script into spoken audio. Choose a voice, set the pace, and listen.</p></div>
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+  <form id="studio" class="workspace">
+    <section class="card script" aria-labelledby="script-heading">
+      <div class="card-head"><h2 id="script-heading"><label for="script">Your script</label></h2><button type="button" id="sample" class="text-button">Try sample text</button></div>
+      <textarea id="script" maxlength="5000" required placeholder="Type or paste your script here…"></textarea>
+      <div class="script-footer"><button type="button" id="clear" class="text-button">Clear text</button><span id="draft-state"></span><span id="count">0 / 5,000 characters</span></div>
+    </section>
+    <section class="card settings" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Voice settings</h2>
+      <label for="language">Language</label>
+      <select id="language"><option value="en-US">English (US)</option><option value="en-IN">English (India)</option><option value="hi-IN">Hindi (India)</option></select>
+      <label for="character">Voice character</label>
+      <select id="character"><option value="natural">Natural</option><option value="warm">Warm narrator</option><option value="bright">Bright presenter</option></select>
+      <label for="voice">Browser voice</label>
+      <select id="voice"><option value="">Browser default</option></select>
+      <div class="speed-label"><label for="speed">Speaking speed</label><output id="speed-value" for="speed">1×</output></div>
+      <input id="speed" type="range" min=".5" max="2" step=".1" value="1">
+      <div class="range-labels" aria-hidden="true"><span>Slower</span><span>Faster</span></div>
+      <button id="play" class="primary" type="submit"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Play voiceover</span></button>
+      <p class="status" id="status" role="status">Uses the voices available in your browser.</p>
+    </section>
+  </form>
+  <section class="card clone-card" aria-labelledby="clone-heading">
+    <h2 id="clone-heading" tabindex="-1">Voice cloning</h2>
+    <p>Create a reusable voice from a recording you own or have permission to use. The sample and scripts for cloned speech are sent to ElevenLabs. Voice cloning requires an eligible ElevenLabs plan.</p>
+    <label for="provider-key">ElevenLabs API key</label>
+    <input id="provider-key" type="password" autocomplete="off" placeholder="Enter your API key">
+    <form id="clone-form" class="clone-form">
+      <div><label for="clone-name">Voice name</label><input id="clone-name" required maxlength="80" placeholder="My narration voice"></div>
+      <div><label for="clone-sample">Voice sample</label><input id="clone-sample" type="file" accept=".mp3,.wav,.m4a,.webm" required><small>MP3, WAV, M4A, or WebM · up to 3.5 MB</small></div>
+      <label class="consent"><input id="clone-consent" type="checkbox" required> I own this voice or have permission to clone it.</label>
+      <button class="primary" id="create-clone" type="submit">Create voice clone</button>
+    </form>
+    <div class="clone-output">
+      <label for="saved-clone">Saved clone</label>
+      <select id="saved-clone"></select>
+      <button class="primary" id="generate-clone" type="button" disabled>Generate MP3 from script</button>
+      <audio id="clone-audio" controls hidden></audio>
+      <a class="text-button" id="clone-download" download="voicefold-voiceover.mp3" hidden>Download MP3</a>
+    </div>
+    <p id="clone-status" role="status"></p>
+  </section>
+  <section class="card history" aria-labelledby="history-heading">
+    <h2 id="history-heading" tabindex="-1">Playback history</h2>
+    <p id="history-empty">Scripts appear here after playback starts.</p>
+    <ul id="history-list"></ul>
+  </section>
+</main>
+</body>
+</html>
