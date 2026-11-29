@@ -12,12 +12,14 @@
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 <script src="clones.js" defer></script>
+<script src="google-tts.js" defer></script>
 </head>
 <body>
 <aside class="sidebar" aria-label="Workspace"><div class="sidebar-inner">
   <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Voicefold</a>
   <nav class="nav" aria-label="Dashboard">
     <a href="#heading" aria-current="location"><span aria-hidden="true">◈</span> Studio</a>
+    <a href="#google-heading"><span aria-hidden="true">♪</span> Hindi voices</a>
     <a href="#clone-heading"><span aria-hidden="true">◉</span> Voice cloning</a>
     <a href="#history-heading"><span aria-hidden="true">◷</span> Playback history</a>
   </nav>
@@ -51,6 +53,45 @@
       <p class="status" id="status" role="status">Uses the voices available in your browser.</p>
     </section>
   </form>
+  <section class="card clone-card" aria-labelledby="google-heading">
+    <h2 id="google-heading" tabindex="-1">Google Hindi voices</h2>
+    <p>Preview a Hindi voice or turn your Studio script into an MP3. Usage is billed to your Google Cloud project. <a href="https://cloud.google.com/text-to-speech/pricing">Google pricing</a></p>
+    <form id="google-form" class="clone-form">
+      <div>
+        <label for="google-project">Google Cloud project ID</label>
+        <input id="google-project" required maxlength="30" spellcheck="false">
+      </div>
+      <div>
+        <label for="google-token">Google Cloud access token</label>
+        <input id="google-token" type="password" required autocomplete="off" spellcheck="false">
+        <small>Run <code>gcloud auth print-access-token</code> in <a href="https://console.cloud.google.com/?cloudshell=true">Google Cloud Shell</a>.</small>
+      </div>
+      <div>
+        <label for="google-voice">Hindi voice</label>
+        <select id="google-voice">
+          <optgroup label="Standard">
+            <option value="hi-IN-Standard-A">Standard A · Female</option>
+            <option value="hi-IN-Standard-B">Standard B · Male</option>
+            <option value="hi-IN-Standard-C">Standard C · Male</option>
+            <option value="hi-IN-Standard-D">Standard D · Female</option>
+          </optgroup>
+          <optgroup label="Chirp 3 HD">
+            <option value="hi-IN-Chirp3-HD-Achernar">Achernar · Female</option>
+            <option value="hi-IN-Chirp3-HD-Charon">Charon · Male</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="google-actions">
+        <button type="submit" value="sample" class="text-button">Generate sample</button>
+        <button type="submit" value="script" class="primary">Generate Hindi MP3</button>
+      </div>
+    </form>
+    <div class="clone-output">
+      <audio id="google-audio" controls hidden></audio>
+      <a class="text-button" id="google-download" download="voicefold-hindi.mp3" hidden>Download MP3</a>
+    </div>
+    <p id="google-status" role="status"></p>
+  </section>
   <section class="card clone-card" aria-labelledby="clone-heading">
     <h2 id="clone-heading" tabindex="-1">Voice cloning</h2>
     <p>Create a reusable voice from a recording you own or have permission to use. The sample and scripts for cloned speech are sent to ElevenLabs. Voice cloning requires an eligible ElevenLabs plan.</p>

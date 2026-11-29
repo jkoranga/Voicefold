@@ -103,3 +103,7 @@ body{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
 .clone-output .text-button{width:max-content}
 #clone-heading{scroll-margin-top:22px}
 @media(max-width:700px){.clone-form{grid-template-columns:1fr}.nav{flex-wrap:wrap}}
+
+#google-heading{scroll-margin-top:22px}
+.google-actions{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.google-actions .primary{width:auto;padding-inline:16px}

@@ -21,3 +21,7 @@ The Studio offers Natural, Warm narrator, and Bright presenter pitch presets for
 Select the saved clone and generate an MP3 from the current Studio script. This uses the text and language from Studio and a speaking speed within the provider's supported range. An eligible ElevenLabs plan is required. ElevenLabs may require verification and applies its own usage limits and billing.
 
 The clone API runs on Vercel. Use Vercel Dev for local API testing. A plain static server only runs the browser TTS workflow.
+
+## Google Hindi TTS
+
+In Google Cloud, create a project, link billing, and enable Cloud Text-to-Speech. Open Google Cloud Shell and run `gcloud auth print-access-token`. Enter your project ID and short-lived access token in **Google Hindi voices**. Choose a voice, generate a sample or use the current Studio script, then play or download the MP3. Voicefold forwards the token to Google and does not store it. Each request supports up to 5,000 UTF-8 bytes, and synthesis consumes the selected voice's Google Cloud quota.
